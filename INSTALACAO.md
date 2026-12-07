@@ -53,6 +53,20 @@ docker compose ps
 
 Os dois containers (`questhub-usuarios-db` e `questhub-missoes-db`) devem aparecer como `running`.
 
+## 3.1. Chave JWT (obrigatório se você clonou do Git)
+
+A chave privada (`usuarios/src/main/resources/privateKey.pem`) **não é versionada**. Se o arquivo não existir, gere o par de chaves antes de compilar. Este passo é desnecessário se você usou o `.zip`, que já traz a chave.
+
+```bash
+ls usuarios/src/main/resources/privateKey.pem || {
+  openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out usuarios/src/main/resources/privateKey.pem
+  openssl rsa -pubout -in usuarios/src/main/resources/privateKey.pem -out usuarios/src/main/resources/publicKey.pem
+  cp usuarios/src/main/resources/publicKey.pem missoes/src/main/resources/publicKey.pem
+}
+```
+
+Sem a chave privada, o `usuarios` não sobe ou não consegue gerar o token no login. As chaves públicas dos dois serviços precisam ser idênticas.
+
 ## 4. Compilar os serviços
 
 ```bash
