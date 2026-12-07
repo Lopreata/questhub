@@ -1,0 +1,26 @@
+volumes:
+  db-usuarios:
+  db-missoes:
+services:
+  usuarios-db:
+    image: postgres:16
+    container_name: questhub-usuarios-db
+    ports:
+      - 5433:5432
+    volumes:
+      - db-usuarios:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_DB=questhub_usuarios
+      - POSTGRES_USER=questhub
+      - POSTGRES_PASSWORD=questhub
+  missoes-db:
+    image: postgres:16
+    container_name: questhub-missoes-db
+    ports:
+      - 5434:5432
+    volumes:
+      - db-missoes:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_DB=questhub_missoes
+      - POSTGRES_USER=questhub
+      - POSTGRES_PASSWORD=questhub

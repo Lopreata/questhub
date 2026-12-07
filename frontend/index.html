@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuestHub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>⚔️ QuestHub</h1>
+    <div id="userbar" hidden>
+      <span id="userinfo"></span>
+      <button id="logout" class="ghost">Sair</button>
+    </div>
+  </header>
+
+  <div id="toast" role="status"></div>
+
+  <main id="auth">
+    <section class="card narrow">
+      <div class="tabs">
+        <button id="tab-login" class="tab active">Entrar</button>
+        <button id="tab-register" class="tab">Criar conta</button>
+      </div>
+      <form id="form-login">
+        <label>E-mail <input name="email" type="email" required autocomplete="username"></label>
+        <label>Senha <input name="senha" type="password" required autocomplete="current-password"></label>
+        <button type="submit">Entrar</button>
+      </form>
+      <form id="form-register" hidden>
+        <label>Nome <input name="nome" required></label>
+        <label>E-mail <input name="email" type="email" required autocomplete="username"></label>
+        <label>Senha (mín. 6) <input name="senha" type="password" minlength="6" required autocomplete="new-password"></label>
+        <button type="submit">Cadastrar</button>
+      </form>
+    </section>
+  </main>
+
+  <main id="app" hidden>
+    <section class="card stats">
+      <div><span class="label">Pontos</span><strong id="pontos">0</strong></div>
+      <div><span class="label">Missões concluídas</span><strong id="qtd-concluidas">0</strong></div>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <div class="row">
+          <h2>Missões</h2>
+          <button id="btn-nova" class="ghost">+ Nova missão</button>
+        </div>
+        <form id="form-missao" hidden>
+          <input type="hidden" name="id">
+          <label>Título <input name="titulo" required></label>
+          <label>Descrição <input name="descricao"></label>
+          <label>Recompensa (pontos) <input name="recompensa" type="number" min="1" value="10" required></label>
+          <div class="row">
+            <button type="submit">Salvar</button>
+            <button type="button" id="cancelar-missao" class="ghost">Cancelar</button>
+          </div>
+        </form>
+        <ul id="lista-missoes" class="list"></ul>
+      </section>
+
+      <div>
+        <section class="card">
+          <h2>🏆 Ranking</h2>
+          <ol id="lista-ranking" class="list"></ol>
+        </section>
+        <section class="card">
+          <h2>📜 Histórico</h2>
+          <ul id="lista-historico" class="list"></ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
