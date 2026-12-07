@@ -1,20 +1,49 @@
 # QuestHub — Sistema de Missões e Recompensas
 
-Dois microsserviços Quarkus (Java 21) que se comunicam via REST Client.
+Dois microsserviços Quarkus (Java 21) que se comunicam via REST Client, mais um frontend estático.
 
-| Serviço | Porta | Banco |
+| Parte | Porta | Banco |
 |---|---|---|
+| frontend | 3000 | — |
 | usuarios | 8081 | localhost:5433 |
-| missoes  | 8082 | localhost:5434 |
+| missoes | 8082 | localhost:5434 |
+
+Passo a passo completo de instalação: [INSTALACAO.md](INSTALACAO.md).
 
 ## Rodar
+
+Pré-requisitos: JDK 21, Docker e Python 3. O Maven não precisa ser instalado (cada serviço traz o `mvnw`).
+
+A chave privada JWT não é versionada. Se `usuarios/src/main/resources/privateKey.pem` não existir, gere o par de chaves (passo 3.1 do [INSTALACAO.md](INSTALACAO.md)).
+
+Tudo de uma vez (Linux/macOS):
+
 ```bash
-docker compose up -d                       # dois PostgreSQL (db-usuarios e db-missoes)
-cd usuarios && mvn quarkus:dev     # terminal 1
-cd missoes  && mvn quarkus:dev     # terminal 2
+./run.sh
 ```
 
-## Fluxo de teste
+Ou manualmente, cada comando em um terminal:
+
+```bash
+docker compose up -d
+```
+
+```bash
+cd usuarios && ./mvnw quarkus:dev
+```
+
+```bash
+cd missoes && ./mvnw quarkus:dev
+```
+
+```bash
+cd frontend && python3 -m http.server 3000
+```
+
+Depois abra http://localhost:3000.
+
+## Fluxo de teste pela API
+
 ```bash
 curl -X POST localhost:8081/usuarios -H 'Content-Type: application/json' -d '{"nome":"Ana","email":"ana@x.com","senha":"123456"}'
 TOKEN=$(curl -s -X POST localhost:8081/auth/login -H 'Content-Type: application/json' -d '{"email":"ana@x.com","senha":"123456"}' | jq -r .token)
